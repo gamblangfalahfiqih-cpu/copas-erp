@@ -51,3 +51,16 @@ jobs:
       - name: Deploy ke GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+
+flutter_launcher_icons:
+  image_path: "assets/images/logo_copas_erp.png"
+  android: true
+  web:
+    generate: true
+    image_path: "assets/images/logo_copas_erp.png"
+    background_color: "#FEF3C7"
+    theme_color: "#D97706"
+  windows:
+    generate: true
+    image_path: "assets/images/logo_copas_erp.png"

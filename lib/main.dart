@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'models/erp_models.dart';
 import 'pages/admin_page.dart';
 import 'pages/dapur_page.dart';
@@ -72,14 +73,17 @@ class _CopasErpAppState extends State<CopasErpApp> {
     return MaterialApp(
       title: 'COPAS ERP — Warung Copas',
       debugShowCheckedModeBanner: false,
+      scrollBehavior: const _NoOverscrollBehavior(),
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(seedColor: CopasColors.amber600),
         scaffoldBackgroundColor: CopasColors.surface,
         inputDecorationTheme: InputDecorationTheme(
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-          contentPadding:
-              const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 14,
+            vertical: 12,
+          ),
         ),
       ),
       home: !_ready
@@ -93,5 +97,23 @@ class _CopasErpAppState extends State<CopasErpApp> {
               builder: (_, __) => _buildActivePage(),
             ),
     );
+  }
+}
+
+class _NoOverscrollBehavior extends MaterialScrollBehavior {
+  const _NoOverscrollBehavior();
+
+  @override
+  Widget buildOverscrollIndicator(
+    BuildContext context,
+    Widget child,
+    ScrollableDetails details,
+  ) {
+    return child;
+  }
+
+  @override
+  ScrollPhysics getScrollPhysics(BuildContext context) {
+    return const ClampingScrollPhysics();
   }
 }
